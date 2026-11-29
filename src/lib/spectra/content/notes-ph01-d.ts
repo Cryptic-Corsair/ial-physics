@@ -20,25 +20,60 @@ export const SECTIONS_PH01_D: SpecSection[] = [
       "be able to use the equation for work ΔW = FΔs, including calculations when the force is not along the line of motion",
     title: "Work done",
     blocks: [
+
       {
         k: "def",
-        term: "Work done by a force",
-        text: "**ΔW = FΔs** — force × the distance moved ==in the direction of the force==. When the force is not along the motion, use the component along it. The unit is the joule, 1 J = 1 N m.",
+        term: "Work done",
+        text: "Work is the energy transferred when a force moves an object. A force can be large and still do no work if its point of application does not move. What matters is the part of the force acting along the displacement."
       },
       {
         k: "eq",
-        eq: "ΔW = FΔs        ΔW = FΔs cos θ        work done against gravity = mgΔh",
-        note: "The cosine version is ==not== printed on the data sheet — ΔW = FΔs is. θ is the angle between the force and the displacement.",
+        eq: "ΔW = FΔs cos θ        ΔW = FΔs  (when θ = 0°)",
+        note: "The data sheet gives ΔW = FΔs. The cosine form comes from resolving the force first. θ is the angle between the force and the displacement, not simply the angle of a rope or slope to the horizontal."
       },
-      { k: "h", text: "Work done at an angle" },
+      {
+        k: "p",
+        text: "Imagine pulling a crate forwards with a rope that also lifts slightly upwards. The crate moves forwards, not upwards. The forward part of your pull transfers energy through that motion; the upward part does not. Resolving the force makes that distinction visible."
+      },
+      {
+        k: "figure",
+        kind: "ph3-work-angle",
+        caption: "The displacement is horizontal, so only the horizontal component F cos θ contributes to the work done by the tension."
+      },
+      {
+        k: "h",
+        text: "Use the distance that belongs to the force"
+      },
+      {
+        k: "p",
+        text: "The displacement in ΔW = FΔs is measured along the object's actual motion. If the force is already along a ramp, use the distance travelled along the ramp. Do not add a cosine just because the ramp is tilted. A different distance enters the gravitational calculation: the vertical height gained."
+      },
+      {
+        k: "figure",
+        kind: "ph3-slope-height",
+        caption: "Along the slope is L; straight up is Δh. For a slope at angle θ, Δh = L sin θ."
+      },
+      {
+        k: "h",
+        text: "Work can be read from a graph"
+      },
+      {
+        k: "p",
+        text: "On a force–displacement graph, the area between the force line and the displacement axis gives the work done. A constant force makes a rectangle. If the force changes, the area follows the changing line instead."
+      },
+      {
+        k: "figure",
+        kind: "ph3-work-graph",
+        caption: "For constant force, the area is a rectangle FΔs. For a changing force, add the area under the curve."
+      },
       {
         k: "bullets",
         items: [
-          "A rope inclined at 40° pulling a box along the ground — only the component of the tension along the motion does work, F cos 40°, so ΔW = F cos θ × d.",
-          "A force ==already along== the motion needs no cosine at all — a cyclist pushing along a 4.0° slope does work = F × the distance along the slope.\n*A common mistake was to multiply the distance by a cosine or a sine of the angle* (WPH11 October 2022, Q19).",
-          "Work done against gravity uses the ==vertical== height only — Δh = the slope distance × sin θ, then mgΔh.",
-          "Total work splits across the resistances — the cyclist's work = the work against gravity + the work against air resistance.",
-        ],
+          "Force in the direction of motion: work is positive — energy is transferred to the object.",
+          "Force against the motion: work done by that force is negative — energy is taken from the object's motion.",
+          "Force at 90° to the motion: work done is zero because there is no component along the displacement.",
+          "Work is measured in joules: 1 J = 1 N m. A newton is a force; a joule is an energy transfer."
+        ]
       },
       {
         k: "worked",
@@ -85,29 +120,30 @@ export const SECTIONS_PH01_D: SpecSection[] = [
     statement: "be able to use the equation Ek = ½mv² for the kinetic energy of a body",
     title: "Kinetic energy",
     blocks: [
+
       {
         k: "def",
         term: "Kinetic energy",
-        text: "The energy a body has because it is moving: **Ek = ½mv²**, in joules. Kinetic energy is a ==scalar== — direction counts for nothing — and it is proportional to the ==square== of the speed.",
+        text: "Kinetic energy is the energy an object has because it is moving. It depends on two things: how much mass is moving and how fast that mass is moving. The speed is squared, so changing speed has a much bigger effect than changing mass by the same factor."
       },
       {
         k: "eq",
-        eq: "Ek = ½mv²        v = √(2Ek ÷ m)",
-        note: "Rearranged, the speed comes from the kinetic energy and the mass — the route the papers set when they hand you an energy and want a velocity to feed into a momentum equation. The athlete card in statement 7 (Forces) works the full chain.",
+        eq: "Eₖ = ½mv²        v = √(2Eₖ ÷ m)",
+        note: "Use mass in kilograms and speed in metres per second; the answer is in joules. The square belongs to the speed, not the mass."
       },
       {
-        k: "bullets",
-        items: [
-          "Double the landing speed and the kinetic energy ==quadruples==, so the struck object could rise four times as far — the height gained ==does not double==.",
-          "Double the kinetic energy and the new speed is √2 × the old one — the square root undoes the square.",
-          "Equal kinetic energies for two very different masses put the speeds in the ==inverse ratio of the square roots of the masses== — a particle 1/2000 the mass moves √2000 times faster.",
-          "Check the ==½== and the ==square== every time; the unit is the joule, energy, not N m s⁻¹.",
-        ],
+        k: "figure",
+        kind: "ph3-kinetic-scaling",
+        caption: "For the same mass, doubling the speed makes the kinetic energy four times as large; tripling the speed makes it nine times as large."
+      },
+      {
+        k: "p",
+        text: "The equation separates the two effects. Double the mass while keeping the speed fixed and the kinetic energy doubles. Double the speed while keeping the mass fixed and the kinetic energy becomes four times larger. Reverse the calculation by taking a square root: speed is proportional to √Eₖ, not to Eₖ itself."
       },
       {
         k: "note",
-        label: "Not accepted",
-        text: "Direction words in a kinetic-energy answer score nothing — it is a ==scalar==. Quoting v = 3.4 m s⁻¹ as the answer to a show that v ≈ 3.4 m s⁻¹ part scores nothing either; the show-that rule (statement 1, in Forces) wants the extra significant figure first.",
+        label: "Keep the meaning straight",
+        text: "Kinetic energy is a scalar. It has a size but no direction, so words such as forwards or backwards do not belong in the value of Eₖ. The direction of travel matters for velocity and momentum, not for kinetic energy."
       },
     ],
   },
@@ -117,15 +153,29 @@ export const SECTIONS_PH01_D: SpecSection[] = [
       "be able to use the equation ΔEgrav = mgΔh for the difference in gravitational potential energy near the Earth's surface",
     title: "Gravitational potential energy",
     blocks: [
+
       {
         k: "def",
-        term: "Gravitational potential energy (near the Earth's surface)",
-        text: "The energy stored by a mass at height: **ΔEgrav = mgΔh**, where Δh is the ==change in vertical height== — the height difference, never the distance along a slope. Near the Earth's surface g is constant, which is what makes the equation linear.",
+        term: "Gravitational potential energy",
+        text: "When an object is raised, energy is transferred to its gravitational potential energy store. Near the Earth's surface, the change depends on the object's mass and the vertical height it gains. It does not depend on the route taken to get there."
       },
       {
         k: "eq",
-        eq: "ΔEgrav = mgΔh        Δh = L sin θ  (distance L along a slope at θ to the horizontal)",
-        note: "The vertical drop is the geometry step the papers examine — L sin θ, not L; the hydro card below works it in full.",
+        eq: "ΔEgrav = mgΔh        Δh = L sin θ  (for a straight slope)",
+        note: "Δh is the vertical height change between the start and finish. It is not the length of the path, the length of a ramp, or the distance travelled."
+      },
+      {
+        k: "p",
+        text: "Choose a reference level, then compare the final and initial heights. Only the difference matters: lifting the same mass through the same vertical height gives the same change in gravitational potential energy, whether the route is steep, gentle, straight or winding."
+      },
+      {
+        k: "figure",
+        kind: "ph3-gravity-path",
+        caption: "Different routes between the same two heights give the same ΔEgrav = mgΔh. The longer route does not create a larger gravitational energy change."
+      },
+      {
+        k: "p",
+        text: "The equation is valid near the Earth's surface, where g is approximately constant. Use g = 9.81 m s⁻² unless the question tells you otherwise, and keep Δh in metres. If a question gives a sloping distance, use the geometry to find the vertical component before substituting."
       },
       {
         k: "worked",
@@ -162,22 +212,38 @@ export const SECTIONS_PH01_D: SpecSection[] = [
       "know, and understand how to apply, the principle of conservation of energy including use of work done, gravitational potential energy and kinetic energy",
     title: "Conservation of energy",
     blocks: [
+
       {
         k: "def",
-        term: "The principle of conservation of energy",
-        text: "Energy cannot be created or destroyed — only ==transferred between stores== (kinetic, gravitational, elastic, thermal…). In any real situation some energy is dissipated, usually as work done against resistive forces; the totals must still balance.",
+        term: "Conservation of energy",
+        text: "Energy is never used up or destroyed. It is transferred between stores and sometimes spread into the surroundings. The useful energy may be harder to recover after it has been dissipated, but it is still part of the total."
       },
       {
         k: "eq",
-        eq: "mgΔh = ½mv²        ΔEgrav = ΔEel        Ek lost = work done by resistive forces        total in = useful out + dissipated",
-        note: "When the mass appears on both sides of a chain it cancels — the speed at the bottom of a frictionless drop is √(2gΔh), ==whatever the mass==.",
+        eq: "total energy before = total energy after",
+        note: "For a drop with negligible resistance: loss of gravitational potential energy = gain in kinetic energy. With resistance, some energy is also transferred to thermal stores in the object and its surroundings."
+      },
+      {
+        k: "p",
+        text: "Treat conservation as an account. Name the system, identify the stores it starts with, then trace where the energy goes. Do not make energy disappear simply because it is no longer useful for the task."
+      },
+      {
+        k: "figure",
+        kind: "ph3-energy-stores",
+        caption: "An illustrative 100 J transfer: 70 J ends up as kinetic energy and 30 J is dissipated as thermal energy. The account still totals 100 J."
+      },
+      {
+        k: "h",
+        text: "Ideal transfers and real transfers"
       },
       {
         k: "bullets",
         items: [
-          "When the stem does ==not== say that resistive forces are ignored, a complete explanation still states the assumption.\n*work done against resistive forces is negligible* was the printed final marking point of the mass-independence chain (WPH11 June 2024, Q19).",
-          "Energies from separate stages ==combine; speeds do not==. Speeds combine only through their ==squares== — v² = u² + 2gΔh uses the height difference directly, while v₁ − v₂ subtracts two separate fall speeds and answers a different question.\nThe rejected options were exactly those speed differences — *would be difference in velocities of cars descending to ground from standing starts at P and Q* (WPH11 October 2020, Q3).",
-        ],
+          "If resistance is negligible, energy can move between the stores named in the question without a dissipated term.",
+          "If friction or air resistance acts, include the energy transferred to thermal stores of the object and surroundings.",
+          "Compare energies with energies. For a vertical drop from rest, use the height change to find the energy available; do not subtract two speeds and call the result an energy.",
+          "State the assumption that allows a term to be ignored. A sentence such as 'work done against resistance is negligible' explains why the ideal equation applies."
+        ]
       },
       {
         k: "worked",
@@ -239,15 +305,30 @@ export const SECTIONS_PH01_D: SpecSection[] = [
     statement: "be able to use the equations relating power, time and energy transferred or work done P = E/t and P = W/t",
     title: "Power",
     blocks: [
+
       {
         k: "def",
         term: "Power",
-        text: "The ==rate of energy transfer== or of doing work: **P = E/t = W/t**, measured in watts, **1 W = 1 J s⁻¹**. The unit is examined as a multiple-choice item — the joule per second, not N m (a joule), N m⁻¹ (stiffness) or J s (energy × time).",
+        text: "Power measures how quickly work is done or energy is transferred. Two machines can transfer exactly the same amount of energy, but the one that does it in less time has the greater power. Power is a rate, not an energy store."
       },
       {
         k: "eq",
-        eq: "P = W/t        P = E/t        P = Fv",
-        note: "P = Fv is not printed on the data sheet, but the mark schemes ==allow P = Fv== whenever it fits — derive it in one line, W = FΔs divided by t, with Δs ÷ t = v.",
+        eq: "P = E ÷ t        P = W ÷ t        P = Fv",
+        note: "The first two forms give average power over a time interval. P = Fv gives the instantaneous power when the force is along the direction of motion; it follows from W = FΔs and v = Δs ÷ t."
+      },
+      {
+        k: "figure",
+        kind: "ph3-power-rate",
+        caption: "Both devices transfer 600 J. The device that transfers it in 3 s works at twice the power of the device that takes 6 s."
+      },
+      {
+        k: "p",
+        text: "The units make the idea clear: 1 watt = 1 joule per second. A high-power motor is not necessarily transferring more energy overall; it is transferring energy more quickly. To compare two devices fairly, check the energy transferred and the time taken."
+      },
+      {
+        k: "figure",
+        kind: "ph3-force-speed",
+        caption: "When the driving force stays the same and acts along the motion, doubling the speed doubles the power: P = Fv."
       },
       {
         k: "worked",
@@ -319,20 +400,38 @@ export const SECTIONS_PH01_D: SpecSection[] = [
       "be able to use the equations efficiency = useful energy output / total energy input and efficiency = useful power output / total power input",
     title: "Efficiency",
     blocks: [
+
+      {
+        k: "def",
+        term: "Efficiency",
+        text: "Efficiency tells us what fraction of the input energy or power becomes the useful output we wanted. A device can transfer a great deal of energy and still be inefficient if much of that input is dissipated into unwanted stores."
+      },
       {
         k: "eq",
-        eq: "efficiency = useful energy output ÷ total energy input        efficiency = useful power output ÷ total power input",
-        note: "The data sheet prints both, with the words — the marks are in deciding ==which number is the useful output== and ==which the total input==. An efficiency above 1 (100%) means the accounting is wrong.",
+        eq: "η = useful energy output ÷ total energy input        η = useful power output ÷ total power input",
+        note: "Use energy in both places or power in both places. The units cancel, so efficiency is a ratio: a decimal between 0 and 1, or the same value expressed as a percentage."
       },
-      { k: "h", text: "Efficiency calculations" },
+      {
+        k: "p",
+        text: "Decide what counts as useful from the purpose of the device. For a lamp, light is useful and heating is mostly wasted. For a motor, the useful output might be mechanical work. The same transfer can be useful in one device and unwanted in another."
+      },
+      {
+        k: "figure",
+        kind: "ph3-efficiency-flow",
+        caption: "Illustrative energy accounting: 1000 J enters, 700 J is useful and 300 J is dissipated. Efficiency = 700 ÷ 1000 = 0.70 = 70%."
+      },
+      {
+        k: "h",
+        text: "Read the ratio before you calculate"
+      },
       {
         k: "bullets",
         items: [
-          "**Input from output** — input = output ÷ efficiency; the escalator card above gives 5000 ÷ (42 × 0.63) ≈ 190 W, and multiplying by the efficiency instead is the rejected option.",
-          "**Dissipated power** — the waste = (1 − efficiency) × the ==total input==; using the useful output here gives the wrong waste.",
-          "**Power-station accounting** — the total input = the useful output + the waste; the waste does not go in the numerator. The hydro card in statement 19 works it in full.",
-          "In percentage form the ==% symbol is required==; as a decimal it is a plain number between 0 and 1.",
-        ],
+          "Efficiency = useful output ÷ total input. The useful quantity goes on top; the full input goes underneath.",
+          "Rearrange carefully: total input = useful output ÷ efficiency.",
+          "Dissipated energy or power = total input − useful output. It is not the numerator in the efficiency equation.",
+          "Efficiency cannot exceed 1 (100%) for a real device. A larger answer signals that the input and output have been mixed up, or that part of the accounting is missing."
+        ]
       },
       {
         k: "worked",
