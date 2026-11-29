@@ -101,9 +101,9 @@ export function FigPh3SlopeHeight({ accent = "#339AF0" }: { accent?: string }) {
 
 export function FigPh3KineticScaling({ accent = "#339AF0" }: { accent?: string }) {
   const bars = [
-    { x: 120, h: 24, speed: "v", energy: "1 unit" },
-    { x: 310, h: 96, speed: "2v", energy: "4 units" },
-    { x: 500, h: 216, speed: "3v", energy: "9 units" },
+    { x: 120, h: 20, speed: "v", energy: "1 unit" },
+    { x: 310, h: 80, speed: "2v", energy: "4 units" },
+    { x: 500, h: 180, speed: "3v", energy: "9 units" },
   ];
   return (
     <svg viewBox="0 0 720 330" className="w-full" role="img" aria-label="For the same mass, speeds v, 2v and 3v correspond to kinetic energies of 1, 4 and 9 units because kinetic energy is proportional to speed squared.">
@@ -161,7 +161,8 @@ export function FigPh3EnergyStores({ accent = "#339AF0" }: { accent?: string }) 
       <rect x="322" y="180" width="202" height="82" rx="10" fill={SOFT} opacity=".12" stroke={SOFT} strokeWidth="1.8" />
       <text x="423" y="211" fill={INK} fontSize="14" fontWeight="800" textAnchor="middle">Surroundings</text>
       <text x="423" y="240" fill={SOFT} fontSize="20" fontWeight="800" textAnchor="middle">30 J thermal</text>
-      <path d="M 308 153 L 308 102 H 322 M 308 153 L 308 221 H 322" fill="none" stroke={INK} strokeWidth="2.6" markerEnd="url(#ph3-es)" />
+      <path d="M 308 153 L 308 102 H 322" fill="none" stroke={INK} strokeWidth="2.6" markerEnd="url(#ph3-es)" />
+      <path d="M 308 153 L 308 221 H 322" fill="none" stroke={INK} strokeWidth="2.6" markerEnd="url(#ph3-es)" />
       <text x="628" y="132" fill={INK} fontSize="18" fontWeight="800" textAnchor="middle">70 + 30</text>
       <text x="628" y="157" fill={accent} fontSize="23" fontWeight="900" textAnchor="middle">= 100 J</text>
       <text x="628" y="188" fill={SOFT} fontSize="12.5" fontWeight="700" textAnchor="middle">nothing has vanished</text>
@@ -232,7 +233,8 @@ export function FigPh3EfficiencyFlow({ accent = "#339AF0" }: { accent?: string }
       <rect x="284" y="186" width="205" height="90" rx="11" fill={SOFT} opacity=".1" stroke={SOFT} strokeWidth="1.8" />
       <text x="386" y="218" fill={INK} fontSize="14" fontWeight="800" textAnchor="middle">Dissipated</text>
       <text x="386" y="252" fill={SOFT} fontSize="22" fontWeight="900" textAnchor="middle">300 J</text>
-      <path d="M 265 158 V 93 H 284 M 265 158 V 231 H 284" fill="none" stroke={INK} strokeWidth="2.5" markerEnd="url(#ph3-ef)" />
+      <path d="M 265 158 V 93 H 284" fill="none" stroke={INK} strokeWidth="2.5" markerEnd="url(#ph3-ef)" />
+      <path d="M 265 158 V 231 H 284" fill="none" stroke={INK} strokeWidth="2.5" markerEnd="url(#ph3-ef)" />
       <text x="620" y="116" fill={INK} fontSize="14" fontWeight="800" textAnchor="middle">Efficiency</text>
       <text x="620" y="155" fill={accent} fontSize="25" fontWeight="900" textAnchor="middle">700 / 1000</text>
       <text x="620" y="192" fill={accent} fontSize="27" fontWeight="900" textAnchor="middle">= 70%</text>
