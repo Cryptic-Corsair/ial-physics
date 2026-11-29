@@ -7,7 +7,7 @@ import { ArrowRight, Search, X } from "./icons";
 import { Mascot } from "./bits";
 import type { UnitCode } from "@/lib/spectra/types";
 import { UNITS } from "@/lib/spectra/units";
-import { SEARCH_INDEX, searchTopics, type SearchRow } from "@/lib/spectra/search-index";
+import { SEARCH_INDEX, TOPIC_SEARCH_INDEX, ALTERNATE_PAGE_SEARCH_ROWS, searchTopics, type SearchRow } from "@/lib/spectra/search-index";
 
 /* ═══════════════════════════════════════════════════════════════
    IAL PHYSICS · the course search — one palette, both interfaces.
@@ -66,6 +66,10 @@ export function SearchPalette({
 
   const pick = (row: SearchRow) => {
     onClose();
+    if (row.kind === "page" && row.href) {
+      window.location.assign(row.href);
+      return;
+    }
     onOpenTopic(row.unit, row.topicId);
   };
 
@@ -146,8 +150,8 @@ export function SearchPalette({
                   </div>
                   <p className="mt-1.5 truncate text-[12.5px] font-semibold text-ink-soft">
                     {q.trim() !== ""
-                      ? `${results.length} of ${SEARCH_INDEX.length} topics match — Enter opens the highlighted one`
-                      : `${SEARCH_INDEX.length} topics across 6 units — type to cut the shelf down`}
+                      ? `${results.length} of ${SEARCH_INDEX.length} results match — Enter opens the highlighted one`
+                      : `${TOPIC_SEARCH_INDEX.length} topics + ${ALTERNATE_PAGE_SEARCH_ROWS.length} alternate page — type to search the shelf`}
                   </p>
                 </div>
                 <span className="mt-1 hidden font-mono text-[10px] text-ink-faint sm:inline">
@@ -250,7 +254,7 @@ export function SearchPalette({
                             </span>
                             <span className="flex shrink-0 items-center gap-2.5 text-[10px] font-semibold tabular-nums text-ink-faint">
                               <span className="rounded-full bg-ink/[0.05] px-2 py-0.5">
-                                {row.minutes} min
+                                {row.kind === "page" ? "ALT PAGE" : `${row.minutes} min`}
                               </span>
                               <ArrowRight className="search-row-goto h-3.5 w-3.5 text-ink-faint/50" />
                             </span>
@@ -264,7 +268,7 @@ export function SearchPalette({
 
               <footer className="flex shrink-0 items-center justify-between gap-3 border-t border-ink/10 px-4 py-2.5 text-[10px] font-medium text-ink-faint sm:px-6">
                 <span>
-                  {UNITS.length} {UNITS.length === 1 ? "unit" : "units"} · {SEARCH_INDEX.length} topics · {UNITS.map((u) => u.code).join("–")}
+                  {UNITS.length} {UNITS.length === 1 ? "unit" : "units"} · {TOPIC_SEARCH_INDEX.length} topics · {ALTERNATE_PAGE_SEARCH_ROWS.length} alternate page · {UNITS.map((u) => u.code).join("–")}
                 </span>
                 <span className="hidden sm:inline">↑ ↓ navigate · Enter open · Esc close</span>
               </footer>
