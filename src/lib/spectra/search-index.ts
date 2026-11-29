@@ -63,7 +63,7 @@ export const SEARCH_INDEX: SearchRow[] = [
 export function searchTopics(raw: string, limit = 8): SearchRow[] {
   const q = raw.trim().toLowerCase();
   if (!q) return [];
-  const words = q.split(/\\s+/);
+  const words = q.split(/\s+/);
 
   const scored: { row: SearchRow; score: number }[] = [];
   for (const row of SEARCH_INDEX) {
