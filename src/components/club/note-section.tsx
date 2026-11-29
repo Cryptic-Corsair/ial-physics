@@ -48,6 +48,17 @@ import {
   FigPhTwoMaterials,
   FigPhConcreteSides,
 } from "./notes-figures-physics";
+import {
+  FigPh3WorkAngle,
+  FigPh3WorkGraph,
+  FigPh3SlopeHeight,
+  FigPh3KineticScaling,
+  FigPh3GravityPath,
+  FigPh3EnergyStores,
+  FigPh3PowerRate,
+  FigPh3ForceSpeed,
+  FigPh3EfficiencyFlow,
+} from "./notes-figures-topic3";
 
 /* ═══════════════════════════════════════════════════════════════
    IAL PHYSICS · the note section renderer — the one true way a
@@ -980,6 +991,33 @@ export function figureArt(kind: string, accent: string): ReactNode {
       break;
     case "ph-concrete-sides":
       node = <FigPhConcreteSides accent={accent} />;
+      break;
+    case "ph3-work-angle":
+      node = <FigPh3WorkAngle accent={accent} />;
+      break;
+    case "ph3-work-graph":
+      node = <FigPh3WorkGraph accent={accent} />;
+      break;
+    case "ph3-slope-height":
+      node = <FigPh3SlopeHeight accent={accent} />;
+      break;
+    case "ph3-kinetic-scaling":
+      node = <FigPh3KineticScaling accent={accent} />;
+      break;
+    case "ph3-gravity-path":
+      node = <FigPh3GravityPath accent={accent} />;
+      break;
+    case "ph3-energy-stores":
+      node = <FigPh3EnergyStores accent={accent} />;
+      break;
+    case "ph3-power-rate":
+      node = <FigPh3PowerRate accent={accent} />;
+      break;
+    case "ph3-force-speed":
+      node = <FigPh3ForceSpeed accent={accent} />;
+      break;
+    case "ph3-efficiency-flow":
+      node = <FigPh3EfficiencyFlow accent={accent} />;
       break;
   }
   return node;
