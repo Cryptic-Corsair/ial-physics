@@ -37,7 +37,16 @@ export type FigureKind =
   | "ph-hysteresis-loop"
   | "ph-energy-strip"
   | "ph-two-materials"
-  | "ph-concrete-sides";
+  | "ph-concrete-sides"
+  | "ph3-work-angle"
+  | "ph3-work-graph"
+  | "ph3-slope-height"
+  | "ph3-kinetic-scaling"
+  | "ph3-gravity-path"
+  | "ph3-energy-stores"
+  | "ph3-power-rate"
+  | "ph3-force-speed"
+  | "ph3-efficiency-flow";
 
 export type NotesBlock =
   | { k: "p"; text: string }
